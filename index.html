@@ -2,572 +2,1320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Beachfront Apartment Playa del Moral in Estepona, Spain. Enjoy a Mediterranean holiday by the sea.">
+  <meta name="description" content="Discover Golden Sunrise Beach Estepona Playa del Moral. Enjoy the Mediterranean lifestyle on the Costa del Sol, Spain.">
+  <meta name="theme-color" content="#F5F0E7">
 
-<title>Playa del Moral | Estepona</title>
+  <title>Golden Sunrise Beach Estepona Playa del Moral</title>
 
-<style>
-:root {
-  --sand: #f5f0e7;
-  --cream: #fffdf8;
-  --olive: #65745a;
-  --terracotta: #bd795c;
-  --dark: #343c32;
-}
+  <style>
+    :root {
+      --sand: #F5F0E7;
+      --cream: #FFFDF8;
+      --olive: #65745A;
+      --terracotta: #BD795C;
+      --dark: #343C32;
+      --muted: #77796F;
+      --border: rgba(52,60,50,.12);
+      --shadow: 0 12px 35px rgba(52,60,50,.07);
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-body {
-  background: var(--cream);
-  color: var(--dark);
-  font-family: Georgia, serif;
-}
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--sand);
+      color: var(--dark);
+      line-height: 1.7;
+    }
 
-/* NAVIGATION */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-header {
-  min-height: 85px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--cream);
-}
+    button {
+      font: inherit;
+    }
 
-.logo {
-  font-size: 19px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
 
-nav {
-  display: flex;
-  gap: 30px;
-}
+    .section {
+      padding: 100px 0;
+    }
 
-nav a {
-  text-decoration: none;
-  color: var(--dark);
-  font: 12px Arial, sans-serif;
-  letter-spacing: 1px;
-}
+    .eyebrow {
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font: 600 11px Arial, sans-serif;
+      margin-bottom: 16px;
+    }
 
-nav a:hover {
-  color: var(--terracotta);
-}
+    h1, h2, h3 {
+      font-weight: 400;
+      line-height: 1.2;
+    }
 
-/* HERO */
+    h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 20px;
+    }
 
-.hero {
-  min-height: 680px;
+    .section-intro {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 16px;
+    }
 
-  background:
-    linear-gradient(rgba(35,42,35,.30),rgba(35,42,35,.48)),
-    url("https://cf.bstatic.com/xdata/images/hotel/max1024x768/858016604.jpg?k=cad21fcfa3dc8211b9ec0ed4dabba4c5c82e0962308e1d4af9f9a2c57442cf8a&o=") center/cover no-repeat,
-    #9ba99b;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      background: var(--olive);
+      color: white;
+      border: 1px solid var(--olive);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font: 600 11px Arial, sans-serif;
+      cursor: pointer;
+      transition: .3s ease;
+    }
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-  padding: 30px;
-}
+    .btn:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      transform: translateY(-3px);
+    }
 
-.hero-content {
-  max-width: 760px;
-}
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border-color: var(--dark);
+    }
 
-.eyebrow {
-  font: 12px Arial, sans-serif;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
+    .btn-outline:hover {
+      color: white;
+    }
 
-h1 {
-  font-size: clamp(43px, 7vw, 78px);
-  font-weight: normal;
-  margin: 25px 0;
-  line-height: 1.1;
-}
+    /* HEADER */
 
-.hero p {
-  font: 16px/1.8 Arial, sans-serif;
-  margin-bottom: 35px;
-}
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 5;
+      padding: 24px 0;
+      color: white;
+    }
 
-/* BUTTONS */
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
 
-.btn {
-  display: inline-block;
-  background: var(--terracotta);
-  color: white;
-  text-decoration: none;
-  padding: 17px 32px;
-  font: 12px Arial, sans-serif;
-  letter-spacing: 2px;
-  transition: .3s;
-}
+    .brand {
+      max-width: 310px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      line-height: 1.5;
+    }
 
-.btn:hover {
-  background: var(--olive);
-}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font: 11px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-/* GENERAL SECTIONS */
+    nav a {
+      transition: .2s;
+    }
 
-section {
-  padding: 95px 9%;
-}
+    nav a:hover {
+      color: #E5C5A9;
+    }
 
-.section-label {
-  color: var(--terracotta);
-  font: 11px Arial, sans-serif;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
+    /* HERO */
 
-h2 {
-  font-size: 43px;
-  font-weight: normal;
-  margin: 20px 0;
-}
+    .hero {
+      min-height: 760px;
+      height: 100vh;
+      max-height: 950px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(30,40,34,.43), rgba(30,40,34,.48)),
+        url("FOTO HLAVNA") center/cover no-repeat,
+        #65745A;
+    }
 
-.intro {
-  max-width: 680px;
-  margin: auto;
-  text-align: center;
-}
+    .hero-content {
+      width: min(850px, 90%);
+      padding-top: 65px;
+    }
 
-.intro p {
-  color: #77776d;
-  font: 15px/2 Arial, sans-serif;
-}
+    .hero .eyebrow {
+      color: #E9C9AC;
+    }
 
-/* GALLERY */
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      margin: 20px 0;
+      line-height: 1.12;
+    }
 
-.gallery {
-  background: var(--sand);
-  text-align: center;
-}
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      font-size: 17px;
+      color: rgba(255,255,255,.9);
+    }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 14px;
-  margin-top: 40px;
-}
+    .hero .btn {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
 
-.gallery-grid img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  display: block;
-  background: #e2ded2;
-}
+    .hero .btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+    }
 
-.gallery-grid img:first-child {
-  grid-row: span 2;
-  height: 474px;
-}
+    /* ABOUT */
 
-/* FEATURES */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
 
-.details {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-  text-align: center;
-}
+    .about-image {
+      min-height: 420px;
+      background:
+        linear-gradient(rgba(52,60,50,.12),rgba(52,60,50,.12)),
+        url("FOTO 1") center/cover no-repeat,
+        #D8CEBC;
+    }
 
-.details h3 {
-  color: var(--olive);
-  font-size: 21px;
-  font-weight: normal;
-  margin: 18px 0;
-}
+    .about-text p {
+      color: var(--muted);
+      margin-top: 15px;
+    }
 
-.details p {
-  font: 14px/1.8 Arial, sans-serif;
-  color: #77776d;
-}
+    /* FACILITIES */
 
-.icon {
-  font-size: 29px;
-}
+    .facilities {
+      background: var(--cream);
+    }
 
-/* LOCATION */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
 
-.location {
-  background: var(--sand);
-  text-align: center;
-}
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
 
-/* BOOKING */
+    .facility-card {
+      background: var(--sand);
+      padding: 32px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
 
-.booking {
-  background: var(--olive);
-  color: white;
-  text-align: center;
-}
+    .facility-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--terracotta);
+    }
 
-.booking h2 {
-  color: white;
-}
+    .facility-icon {
+      font-size: 30px;
+      margin-bottom: 15px;
+      display: block;
+    }
 
-.booking p {
-  font: 14px/1.8 Arial, sans-serif;
-  margin: 15px 0 30px;
-}
+    .facility-card h3 {
+      font-size: 17px;
+    }
 
-.booking .btn {
-  background: var(--cream);
-  color: var(--dark);
-}
+    /* GALLERY */
 
-.booking .btn:hover {
-  background: var(--terracotta);
-  color: white;
-}
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
 
-/* FOOTER */
+    .gallery-item {
+      position: relative;
+      min-height: 230px;
+      background: #DED5C5;
+      overflow: hidden;
+    }
 
-footer {
-  padding: 35px 20px;
-  text-align: center;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 1px;
-  color: #77776d;
-}
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
 
-/* MOBILE */
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
 
-@media(max-width:700px) {
+    .gallery-item:first-child img {
+      min-height: 475px;
+    }
 
-  header {
-    padding: 0 5%;
-    min-height: 70px;
-  }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
 
-  .logo {
-    font-size: 14px;
-  }
+    .gallery-item::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 7px 12px;
+      background: rgba(52,60,50,.78);
+      color: white;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
 
-  nav {
-    display: none;
-  }
+    /* LIFESTYLE */
 
-  .hero {
-    min-height: 570px;
-  }
+    .lifestyle {
+      background: var(--cream);
+    }
 
-  section {
-    padding: 65px 6%;
-  }
+    .lifestyle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
 
-  h2 {
-    font-size: 34px;
-  }
+    .lifestyle-card {
+      padding: 40px 30px;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      transition: .3s;
+    }
 
-  .gallery-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+    .lifestyle-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
 
-  .gallery-grid img:first-child {
-    grid-column: span 2;
-    grid-row: auto;
-    height: 280px;
-  }
+    .lifestyle-card span {
+      font-size: 28px;
+    }
 
-  .details {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+    .lifestyle-card h3 {
+      font-size: 22px;
+      margin: 18px 0 12px;
+    }
+
+    .lifestyle-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* EXPLORE MORE */
+
+    .explore-section {
+      text-align: center;
+      background: var(--sand);
+    }
+
+    .explore-intro {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+    }
+
+    .explore-button {
+      min-width: 260px;
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .explore-content {
+      display: none;
+      margin-top: 55px;
+      text-align: left;
+      animation: fadeIn .4s ease;
+    }
+
+    .explore-content.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .explore-category {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .explore-category h3 {
+      font-size: 23px;
+      margin-bottom: 18px;
+      color: var(--olive);
+    }
+
+    .explore-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 25px;
+      list-style: none;
+    }
+
+    .explore-list li {
+      font: 14px Arial, sans-serif;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .explore-list li::before {
+      content: "✓";
+      color: var(--terracotta);
+      margin-right: 9px;
+      font-weight: bold;
+    }
+
+    /* LOCATION */
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .location-image {
+      min-height: 390px;
+      background:
+        url("FOTO 9") center/cover no-repeat,
+        #D8CEBC;
+    }
+
+    .location-text p {
+      color: var(--muted);
+      margin: 20px 0 28px;
+    }
+
+    /* BOOKING */
+
+    .booking {
+      background: var(--olive);
+      color: white;
+      text-align: center;
+      padding: 95px 20px;
+    }
+
+    .booking .eyebrow {
+      color: #E5C5A9;
+    }
+
+    .booking h2 {
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    .booking p {
+      margin-bottom: 30px;
+      color: rgba(255,255,255,.85);
+    }
+
+    .booking .btn {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .booking .btn:hover {
+      background: var(--cream);
+      color: var(--dark);
+      border-color: var(--cream);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 45px 20px;
+      text-align: center;
+    }
+
+    footer .footer-name {
+      font-size: 14px;
+      letter-spacing: 2px;
+      line-height: 1.8;
+    }
+
+    footer p {
+      color: #C6C8BE;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 3px;
+      margin-top: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 9px;
+      }
+
+      .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .location-grid {
+        gap: 35px;
+      }
+
+      .explore-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 70px 0;
+      }
+
+      header {
+        padding: 18px 0;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .brand {
+        max-width: 280px;
+        font-size: 12px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        min-height: 680px;
+        height: 90vh;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .about-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image,
+      .location-image {
+        min-height: 300px;
+      }
+
+      .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .facility-card {
+        padding: 25px 10px;
+      }
+
+      .facility-card h3 {
+        font-size: 14px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .gallery-item {
+        min-height: 150px;
+      }
+
+      .gallery-item:first-child {
+        min-height: 310px;
+      }
+
+      .gallery-item img {
+        min-height: 150px;
+      }
+
+      .gallery-item:first-child img {
+        min-height: 310px;
+      }
+
+      .lifestyle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .explore-list {
+        grid-template-columns: 1fr;
+      }
+
+      .explore-category {
+        padding: 22px 18px;
+      }
+
+      .explore-category h3 {
+        font-size: 20px;
+      }
+
+      .footer-name {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+  <!-- HEADER -->
 
-<header>
+  <header>
+    <div class="container header-inner">
 
-  <div class="logo">
-    PLAYA DEL MORAL
-  </div>
+      <div class="brand">
+        Golden Sunrise Beach Estepona Playa del Moral
+      </div>
 
-  <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#gallery">GALLERY</a>
-    <a href="#features">FEATURES</a>
-    <a href="#location">LOCATION</a>
-    <a href="#booking">BOOK NOW</a>
-  </nav>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
+        <a href="#booking">Booking</a>
+      </nav>
 
-</header>
+    </div>
+  </header>
 
+  <!-- HERO -->
 
-<!-- HERO / MAIN PHOTO -->
+  <section class="hero">
 
-<div class="hero">
+    <div class="hero-content">
 
-  <div class="hero-content">
+      <div class="eyebrow">ESTEPONA · COSTA DEL SOL · SPAIN</div>
 
-    <div class="eyebrow">
-      ESTEPONA · COSTA DEL SOL · SPAIN
+      <h1>
+        Golden Sunrise Beach Estepona Playa del Moral
+      </h1>
+
+      <p>
+        Discover the beauty of southern Spain. Relax, unwind and enjoy your Mediterranean escape by the sea.
+      </p>
+
+      <a
+        class="btn"
+        href="https://www.booking.com/hotel/es/beachfront-apartment-playa-del-moral-estepona.sk.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        BOOK YOUR STAY
+      </a>
+
     </div>
 
-    <h1>
-      Your Mediterranean Escape
-    </h1>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about">
+
+    <div class="container about-grid">
+
+      <div class="about-image" role="img" aria-label="Apartment photograph"></div>
+
+      <div class="about-text">
+
+        <div class="eyebrow">WELCOME TO ESTEPONA</div>
+
+        <h2>A Place to Slow Down.</h2>
+
+        <p>
+          Welcome to Golden Sunrise Beach Estepona Playa del Moral. Enjoy the Mediterranean lifestyle, discover the beautiful Costa del Sol and create unforgettable holiday memories in southern Spain.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MOST POPULAR FACILITIES -->
+
+  <section class="section facilities" id="facilities">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="eyebrow">COMFORT & CONVENIENCE</div>
+
+        <h2>Most Popular Facilities</h2>
+
+        <p class="section-intro" style="margin:auto;">
+          Everything you need for a relaxing Mediterranean stay.
+        </p>
+
+      </div>
+
+      <div class="facility-grid">
+
+        <div class="facility-card">
+          <span class="facility-icon">🏊</span>
+          <h3>Outdoor Swimming Pool</h3>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-icon">🚗</span>
+          <h3>Free Parking</h3>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-icon">📶</span>
+          <h3>Free Wi-Fi</h3>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-icon">🏖️</span>
+          <h3>Beachfront</h3>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-icon">👨‍👩‍👧‍👦</span>
+          <h3>Family Rooms</h3>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-icon">🚭</span>
+          <h3>Non-smoking Rooms</h3>
+        </div>
+
+        <div class="facility-card">
+          <span class="facility-icon">🌿</span>
+          <h3>Terrace</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PHOTO GALLERY -->
+
+  <section class="section" id="gallery">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="eyebrow">A GLIMPSE OF YOUR STAY</div>
+
+        <h2>Photo Gallery</h2>
+
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item" data-label="FOTO 1">
+          <img src="FOTO 1" alt="Photo 1" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 2">
+          <img src="FOTO 2" alt="Photo 2" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 3">
+          <img src="FOTO 3" alt="Photo 3" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 4">
+          <img src="FOTO 4" alt="Photo 4" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 5">
+          <img src="FOTO 5" alt="Photo 5" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 6">
+          <img src="FOTO 6" alt="Photo 6" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 7">
+          <img src="FOTO 7" alt="Photo 7" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 8">
+          <img src="FOTO 8" alt="Photo 8" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 9">
+          <img src="FOTO 9" alt="Photo 9" loading="lazy">
+        </div>
+
+        <div class="gallery-item" data-label="FOTO 10">
+          <img src="FOTO 10" alt="Photo 10" loading="lazy">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LIFESTYLE -->
+
+  <section class="section lifestyle">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="eyebrow">THE MEDITERRANEAN WAY OF LIFE</div>
+
+        <h2>Enjoy the Mediterranean.</h2>
+
+      </div>
+
+      <div class="lifestyle-grid">
+
+        <div class="lifestyle-card">
+
+          <span>☀️</span>
+
+          <h3>Sunny Estepona</h3>
+
+          <p>
+            Discover the charm of southern Spain and enjoy the relaxed atmosphere of the Costa del Sol.
+          </p>
+
+        </div>
+
+        <div class="lifestyle-card">
+
+          <span>🌿</span>
+
+          <h3>Comfort & Relaxation</h3>
+
+          <p>
+            Slow down, enjoy peaceful moments and make the most of your Mediterranean getaway.
+          </p>
+
+        </div>
+
+        <div class="lifestyle-card">
+
+          <span>🌊</span>
+
+          <h3>By the Mediterranean</h3>
+
+          <p>
+            Enjoy the beauty of the Mediterranean coast and the atmosphere of seaside living.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPLORE MORE -->
+
+  <section class="section explore-section" id="explore">
+
+    <div class="container">
+
+      <div class="eyebrow">EVERYTHING IN ONE PLACE</div>
+
+      <h2>Explore More</h2>
+
+      <p class="explore-intro">
+        Discover all the facilities, amenities and features available at Golden Sunrise Beach Estepona Playa del Moral.
+      </p>
+
+      <button
+        type="button"
+        class="btn explore-button"
+        id="exploreToggle"
+        aria-expanded="false"
+        aria-controls="exploreContent"
+      >
+        EXPLORE ALL FACILITIES +
+      </button>
+
+      <div class="explore-content" id="exploreContent" hidden>
+
+        <!-- IDEAL FOR YOUR STAY -->
+
+        <div class="explore-category">
+
+          <h3>Ideal for Your Stay</h3>
+
+          <ul class="explore-list">
+            <li>Parking</li>
+            <li>Free parking</li>
+            <li>Beachfront</li>
+            <li>Outdoor swimming pool</li>
+            <li>Terrace</li>
+            <li>Kitchen</li>
+            <li>Washing machine</li>
+            <li>Private bathroom</li>
+            <li>Air conditioning</li>
+            <li>Non-smoking rooms</li>
+          </ul>
+
+        </div>
+
+        <!-- PARKING -->
+
+        <div class="explore-category">
+
+          <h3>Parking</h3>
+
+          <ul class="explore-list">
+            <li>Free private parking is available on site.</li>
+            <li>Reservation is not needed.</li>
+          </ul>
+
+        </div>
+
+        <!-- INTERNET -->
+
+        <div class="explore-category">
+
+          <h3>Internet</h3>
+
+          <ul class="explore-list">
+            <li>Wi-Fi is available throughout the property and is free of charge.</li>
+          </ul>
+
+        </div>
+
+        <!-- KITCHEN -->
+
+        <div class="explore-category">
+
+          <h3>Kitchen & Appliances</h3>
+
+          <ul class="explore-list">
+            <li>Dining table</li>
+            <li>Coffee machine</li>
+            <li>Toaster</li>
+            <li>Stovetop</li>
+            <li>Oven</li>
+            <li>Tumble dryer</li>
+            <li>Kitchenware</li>
+            <li>Electric kettle</li>
+            <li>Kitchen</li>
+            <li>Washing machine</li>
+            <li>Dishwasher</li>
+            <li>Microwave</li>
+            <li>Refrigerator</li>
+          </ul>
+
+        </div>
+
+        <!-- BEDROOM -->
+
+        <div class="explore-category">
+
+          <h3>Bedroom</h3>
+
+          <ul class="explore-list">
+            <li>Wardrobe or closet</li>
+          </ul>
+
+        </div>
+
+        <!-- BATHROOM -->
+
+        <div class="explore-category">
+
+          <h3>Bathroom</h3>
+
+          <ul class="explore-list">
+            <li>Toilet paper</li>
+            <li>Towels</li>
+            <li>Bidet</li>
+            <li>Additional toilet</li>
+            <li>Bath or shower</li>
+            <li>Private bathroom</li>
+            <li>Toilet</li>
+            <li>Hairdryer</li>
+            <li>Bathtub</li>
+            <li>Shower</li>
+          </ul>
+
+        </div>
+
+        <!-- LIVING AREAS -->
+
+        <div class="explore-category">
+
+          <h3>Living Areas</h3>
+
+          <ul class="explore-list">
+            <li>Dining area</li>
+            <li>Sofa</li>
+            <li>Seating area</li>
+            <li>Desk</li>
+          </ul>
+
+        </div>
+
+        <!-- MEDIA -->
+
+        <div class="explore-category">
+
+          <h3>Media & Technology</h3>
+
+          <ul class="explore-list">
+            <li>Flat-screen TV</li>
+            <li>TV</li>
+          </ul>
+
+        </div>
+
+        <!-- ROOM AMENITIES -->
+
+        <div class="explore-category">
+
+          <h3>Room Amenities</h3>
+
+          <ul class="explore-list">
+            <li>Socket near the bed</li>
+            <li>Drying rack for clothing</li>
+            <li>Tile or marble flooring</li>
+            <li>Private entrance</li>
+            <li>Carpeted floor</li>
+            <li>Ironing facilities</li>
+            <li>Iron</li>
+          </ul>
+
+        </div>
+
+        <!-- OUTDOOR -->
+
+        <div class="explore-category">
+
+          <h3>Outdoor & Garden</h3>
+
+          <ul class="explore-list">
+            <li>Beachfront</li>
+            <li>Outdoor dining area</li>
+            <li>BBQ facilities</li>
+            <li>Private pool</li>
+            <li>Patio</li>
+            <li>Balcony</li>
+            <li>Terrace</li>
+          </ul>
+
+        </div>
+
+        <!-- SWIMMING POOL -->
+
+        <div class="explore-category">
+
+          <h3>Swimming Pool</h3>
+
+          <ul class="explore-list">
+            <li>Outdoor swimming pool</li>
+            <li>Free of charge</li>
+            <li>Open all year round</li>
+            <li>Suitable for all ages</li>
+            <li>Pool with a view</li>
+            <li>Sun loungers</li>
+          </ul>
+
+        </div>
+
+        <!-- WELLNESS -->
+
+        <div class="explore-category">
+
+          <h3>Wellness</h3>
+
+          <ul class="explore-list">
+            <li>Sun loungers</li>
+          </ul>
+
+        </div>
+
+        <!-- FOOD -->
+
+        <div class="explore-category">
+
+          <h3>Food & Drink</h3>
+
+          <ul class="explore-list">
+            <li>Tea and coffee making facilities</li>
+          </ul>
+
+        </div>
+
+        <!-- ACTIVITIES -->
+
+        <div class="explore-category">
+
+          <h3>Activities</h3>
+
+          <ul class="explore-list">
+            <li>Beach</li>
+          </ul>
+
+        </div>
+
+        <!-- VIEWS -->
+
+        <div class="explore-category">
+
+          <h3>Views</h3>
+
+          <ul class="explore-list">
+            <li>Landmark view</li>
+            <li>Pool view</li>
+            <li>Garden view</li>
+            <li>Sea view</li>
+            <li>View</li>
+          </ul>
+
+        </div>
+
+        <!-- ADDITIONAL FACILITIES -->
+
+        <div class="explore-category">
+
+          <h3>Additional Facilities</h3>
+
+          <ul class="explore-list">
+            <li>Air conditioning</li>
+            <li>Non-smoking throughout</li>
+            <li>Heating</li>
+            <li>Family rooms</li>
+            <li>Non-smoking rooms</li>
+          </ul>
+
+        </div>
+
+        <!-- SAFETY -->
+
+        <div class="explore-category">
+
+          <h3>Safety & Security</h3>
+
+          <ul class="explore-list">
+            <li>Safety deposit box</li>
+          </ul>
+
+        </div>
+
+        <!-- LANGUAGES -->
+
+        <div class="explore-category">
+
+          <h3>Languages Spoken</h3>
+
+          <ul class="explore-list">
+            <li>English</li>
+            <li>Spanish</li>
+            <li>Slovak</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LOCATION -->
+
+  <section class="section" id="location">
+
+    <div class="container location-grid">
+
+      <div class="location-image" role="img" aria-label="Estepona coastal photograph"></div>
+
+      <div class="location-text">
+
+        <div class="eyebrow">COSTA DEL SOL · SPAIN</div>
+
+        <h2>Discover Estepona.</h2>
+
+        <p>
+          Explore the beautiful beaches, charming streets and authentic Mediterranean atmosphere of Estepona. Discover the coastal scenery, enjoy the sunshine and experience the unique charm of southern Spain.
+        </p>
+
+        <a
+          class="btn"
+          href="https://www.google.com/maps/search/?api=1&query=Playa+del+Moral+Estepona+Spain"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          EXPLORE LOCATION
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BOOKING -->
+
+  <section class="booking" id="booking">
+
+    <div class="eyebrow">YOUR MEDITERRANEAN ESCAPE</div>
+
+    <h2>We Look Forward to Welcoming You.</h2>
 
     <p>
-      Discover the beauty of southern Spain.
-      Relax, unwind and enjoy your stay
-      by the Mediterranean Sea.
+      Check availability and book your Mediterranean getaway.
     </p>
 
-    <a class="btn"
-       href="https://www.booking.com/hotel/es/beachfront-apartment-playa-del-moral-estepona.sk.html"
-       target="_blank"
-       rel="noopener">
-       BOOK YOUR STAY
+    <a
+      class="btn"
+      href="https://www.booking.com/hotel/es/beachfront-apartment-playa-del-moral-estepona.sk.html"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      CHECK AVAILABILITY
     </a>
 
-  </div>
+  </section>
 
-</div>
+  <!-- FOOTER -->
 
+  <footer>
 
-<!-- ABOUT -->
-
-<section id="about">
-
-  <div class="intro">
-
-    <div class="section-label">
-      WELCOME TO ESTEPONA
+    <div class="footer-name">
+      GOLDEN SUNRISE BEACH ESTEPONA PLAYA DEL MORAL
     </div>
-
-    <h2>
-      A Place to Slow Down
-    </h2>
 
     <p>
-      Welcome to Beachfront Apartment Playa del Moral.
-
-      Experience the relaxed Mediterranean lifestyle,
-      discover the Costa del Sol and enjoy a memorable
-      holiday in beautiful Estepona, Spain.
+      ESTEPONA · COSTA DEL SOL · SPAIN
     </p>
 
-  </div>
+  </footer>
 
-</section>
+  <!-- JAVASCRIPT -->
 
+  <script>
+    const exploreToggle = document.getElementById("exploreToggle");
+    const exploreContent = document.getElementById("exploreContent");
 
-<!-- PHOTO GALLERY -->
+    exploreToggle.addEventListener("click", function () {
 
-<section class="gallery" id="gallery">
+      const isExpanded =
+        exploreToggle.getAttribute("aria-expanded") === "true";
 
-  <div class="section-label">
-    DISCOVER THE APARTMENT
-  </div>
+      if (isExpanded) {
 
-  <h2>
-    Our Gallery
-  </h2>
+        exploreContent.classList.remove("visible");
+        exploreContent.hidden = true;
 
-  <div class="gallery-grid">
+        exploreToggle.setAttribute("aria-expanded", "false");
+        exploreToggle.textContent = "EXPLORE ALL FACILITIES +";
 
-    <img src="FOTO 1" alt="Main apartment photo">
+      } else {
 
-    <img src="FOTO 2" alt="Apartment interior">
+        exploreContent.hidden = false;
+        exploreContent.classList.add("visible");
 
-    <img src="FOTO 3" alt="Living room">
+        exploreToggle.setAttribute("aria-expanded", "true");
+        exploreToggle.textContent = "HIDE ALL FACILITIES −";
 
-    <img src="FOTO 4" alt="Bedroom">
+      }
 
-    <img src="FOTO 5" alt="Terrace">
-
-    <img src="FOTO 6" alt="Sea view">
-
-    <img src="FOTO 7" alt="Kitchen">
-
-    <img src="FOTO 8" alt="Bathroom">
-
-    <img src="FOTO 9" alt="Apartment details">
-
-    <img src="FOTO 10" alt="Beach">
-
-  </div>
-
-</section>
-
-
-<!-- FEATURES -->
-
-<section id="features">
-
-  <div class="intro">
-
-    <div class="section-label">
-      YOUR HOLIDAY
-    </div>
-
-    <h2>
-      Enjoy the Mediterranean
-    </h2>
-
-  </div>
-
-  <div class="details">
-
-    <div>
-
-      <div class="icon">☀</div>
-
-      <h3>
-        Sunny Estepona
-      </h3>
-
-      <p>
-        Discover the sunshine and relaxed atmosphere
-        of the Costa del Sol.
-      </p>
-
-    </div>
-
-    <div>
-
-      <div class="icon">⌂</div>
-
-      <h3>
-        Comfort & Relaxation
-      </h3>
-
-      <p>
-        Enjoy your own holiday space
-        and take time to unwind.
-      </p>
-
-    </div>
-
-    <div>
-
-      <div class="icon">♧</div>
-
-      <h3>
-        By the Mediterranean
-      </h3>
-
-      <p>
-        Experience the charm of the
-        Spanish Mediterranean coast.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- LOCATION -->
-
-<section class="location" id="location">
-
-  <div class="section-label">
-    THE SURROUNDINGS
-  </div>
-
-  <h2>
-    Discover Estepona
-  </h2>
-
-  <p style="font:14px/2 Arial,sans-serif;
-            max-width:600px;
-            margin:auto;
-            color:#77776d">
-
-    Explore the beaches, charming streets
-    and Mediterranean atmosphere of Estepona
-    on the Costa del Sol.
-
-  </p>
-
-  <br>
-
-  <a class="btn"
-     style="background:#65745a"
-     href="https://www.google.com/maps/search/?api=1&query=Playa+del+Moral+Estepona+Spain"
-     target="_blank"
-     rel="noopener">
-
-     EXPLORE LOCATION
-
-  </a>
-
-</section>
-
-
-<!-- BOOKING -->
-
-<section class="booking" id="booking">
-
-  <div class="section-label"
-       style="color:#f0d7bc">
-
-    YOUR STAY STARTS HERE
-
-  </div>
-
-  <h2>
-    We Look Forward to Welcoming You
-  </h2>
-
-  <p>
-    Check availability and book your
-    Mediterranean getaway.
-  </p>
-
-  <a class="btn"
-     href="https://www.booking.com/hotel/es/beachfront-apartment-playa-del-moral-estepona.sk.html"
-     target="_blank"
-     rel="noopener">
-
-     CHECK AVAILABILITY ↗
-
-  </a>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-  BEACHFRONT APARTMENT PLAYA DEL MORAL
-
-  <br><br>
-
-  ESTEPONA · SPAIN
-
-  <br><br>
-
-  © 2026 All Rights Reserved
-
-</footer>
+    });
+  </script>
 
 </body>
 </html>
