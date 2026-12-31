@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Beachfront Apartment Playa del Moral in Estepona, Spain. Enjoy a Mediterranean holiday by the sea.">
+
+<title>Playa del Moral | Estepona</title>
+
+<style>
+:root {
+  --sand: #f5f0e7;
+  --cream: #fffdf8;
+  --olive: #65745a;
+  --terracotta: #bd795c;
+  --dark: #343c32;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Georgia, serif;
+}
+
+/* NAVIGATION */
+
+header {
+  min-height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--cream);
+}
+
+.logo {
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font: 12px Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--terracotta);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+
+  background:
+    linear-gradient(rgba(35,42,35,.30),rgba(35,42,35,.48)),
+    url("FOTO HLAVNA") center/cover no-repeat,
+    #9ba99b;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.eyebrow {
+  font: 12px Arial, sans-serif;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(43px, 7vw, 78px);
+  font-weight: normal;
+  margin: 25px 0;
+  line-height: 1.1;
+}
+
+.hero p {
+  font: 16px/1.8 Arial, sans-serif;
+  margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  background: var(--terracotta);
+  color: white;
+  text-decoration: none;
+  padding: 17px 32px;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--olive);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 95px 9%;
+}
+
+.section-label {
+  color: var(--terracotta);
+  font: 11px Arial, sans-serif;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 43px;
+  font-weight: normal;
+  margin: 20px 0;
+}
+
+.intro {
+  max-width: 680px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro p {
+  color: #77776d;
+  font: 15px/2 Arial, sans-serif;
+}
+
+/* GALLERY */
+
+.gallery {
+  background: var(--sand);
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background: #e2ded2;
+}
+
+.gallery-grid img:first-child {
+  grid-row: span 2;
+  height: 474px;
+}
+
+/* FEATURES */
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  text-align: center;
+}
+
+.details h3 {
+  color: var(--olive);
+  font-size: 21px;
+  font-weight: normal;
+  margin: 18px 0;
+}
+
+.details p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: #77776d;
+}
+
+.icon {
+  font-size: 29px;
+}
+
+/* LOCATION */
+
+.location {
+  background: var(--sand);
+  text-align: center;
+}
+
+/* BOOKING */
+
+.booking {
+  background: var(--olive);
+  color: white;
+  text-align: center;
+}
+
+.booking h2 {
+  color: white;
+}
+
+.booking p {
+  font: 14px/1.8 Arial, sans-serif;
+  margin: 15px 0 30px;
+}
+
+.booking .btn {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.booking .btn:hover {
+  background: var(--terracotta);
+  color: white;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1px;
+  color: #77776d;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+  header {
+    padding: 0 5%;
+    min-height: 70px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid img:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+    height: 280px;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="logo">
+    PLAYA DEL MORAL
+  </div>
+
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#features">FEATURES</a>
+    <a href="#location">LOCATION</a>
+    <a href="#booking">BOOK NOW</a>
+  </nav>
+
+</header>
+
+
+<!-- HERO / MAIN PHOTO -->
+
+<div class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      ESTEPONA · COSTA DEL SOL · SPAIN
+    </div>
+
+    <h1>
+      Your Mediterranean Escape
+    </h1>
+
+    <p>
+      Discover the beauty of southern Spain.
+      Relax, unwind and enjoy your stay
+      by the Mediterranean Sea.
+    </p>
+
+    <a class="btn"
+       href="https://www.booking.com/hotel/es/beachfront-apartment-playa-del-moral-estepona.sk.html"
+       target="_blank"
+       rel="noopener">
+       BOOK YOUR STAY
+    </a>
+
+  </div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="intro">
+
+    <div class="section-label">
+      WELCOME TO ESTEPONA
+    </div>
+
+    <h2>
+      A Place to Slow Down
+    </h2>
+
+    <p>
+      Welcome to Beachfront Apartment Playa del Moral.
+
+      Experience the relaxed Mediterranean lifestyle,
+      discover the Costa del Sol and enjoy a memorable
+      holiday in beautiful Estepona, Spain.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- PHOTO GALLERY -->
+
+<section class="gallery" id="gallery">
+
+  <div class="section-label">
+    DISCOVER THE APARTMENT
+  </div>
+
+  <h2>
+    Our Gallery
+  </h2>
+
+  <div class="gallery-grid">
+
+    <img src="FOTO 1" alt="Main apartment photo">
+
+    <img src="FOTO 2" alt="Apartment interior">
+
+    <img src="FOTO 3" alt="Living room">
+
+    <img src="FOTO 4" alt="Bedroom">
+
+    <img src="FOTO 5" alt="Terrace">
+
+    <img src="FOTO 6" alt="Sea view">
+
+    <img src="FOTO 7" alt="Kitchen">
+
+    <img src="FOTO 8" alt="Bathroom">
+
+    <img src="FOTO 9" alt="Apartment details">
+
+    <img src="FOTO 10" alt="Beach">
+
+  </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+  <div class="intro">
+
+    <div class="section-label">
+      YOUR HOLIDAY
+    </div>
+
+    <h2>
+      Enjoy the Mediterranean
+    </h2>
+
+  </div>
+
+  <div class="details">
+
+    <div>
+
+      <div class="icon">☀</div>
+
+      <h3>
+        Sunny Estepona
+      </h3>
+
+      <p>
+        Discover the sunshine and relaxed atmosphere
+        of the Costa del Sol.
+      </p>
+
+    </div>
+
+    <div>
+
+      <div class="icon">⌂</div>
+
+      <h3>
+        Comfort & Relaxation
+      </h3>
+
+      <p>
+        Enjoy your own holiday space
+        and take time to unwind.
+      </p>
+
+    </div>
+
+    <div>
+
+      <div class="icon">♧</div>
+
+      <h3>
+        By the Mediterranean
+      </h3>
+
+      <p>
+        Experience the charm of the
+        Spanish Mediterranean coast.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- LOCATION -->
+
+<section class="location" id="location">
+
+  <div class="section-label">
+    THE SURROUNDINGS
+  </div>
+
+  <h2>
+    Discover Estepona
+  </h2>
+
+  <p style="font:14px/2 Arial,sans-serif;
+            max-width:600px;
+            margin:auto;
+            color:#77776d">
+
+    Explore the beaches, charming streets
+    and Mediterranean atmosphere of Estepona
+    on the Costa del Sol.
+
+  </p>
+
+  <br>
+
+  <a class="btn"
+     style="background:#65745a"
+     href="https://www.google.com/maps/search/?api=1&query=Playa+del+Moral+Estepona+Spain"
+     target="_blank"
+     rel="noopener">
+
+     EXPLORE LOCATION
+
+  </a>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section class="booking" id="booking">
+
+  <div class="section-label"
+       style="color:#f0d7bc">
+
+    YOUR STAY STARTS HERE
+
+  </div>
+
+  <h2>
+    We Look Forward to Welcoming You
+  </h2>
+
+  <p>
+    Check availability and book your
+    Mediterranean getaway.
+  </p>
+
+  <a class="btn"
+     href="https://www.booking.com/hotel/es/beachfront-apartment-playa-del-moral-estepona.sk.html"
+     target="_blank"
+     rel="noopener">
+
+     CHECK AVAILABILITY ↗
+
+  </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  BEACHFRONT APARTMENT PLAYA DEL MORAL
+
+  <br><br>
+
+  ESTEPONA · SPAIN
+
+  <br><br>
+
+  © 2026 All Rights Reserved
+
+</footer>
+
+</body>
+</html>
