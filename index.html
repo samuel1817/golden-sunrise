@@ -39,6 +39,10 @@
       line-height: 1.7;
     }
 
+    body.lightbox-open {
+      overflow: hidden;
+    }
+
     a {
       color: inherit;
       text-decoration: none;
@@ -218,7 +222,7 @@
       min-height: 420px;
       background:
         linear-gradient(rgba(52,60,50,.12),rgba(52,60,50,.12)),
-        url("FOTO 1") center/cover no-repeat,
+        url("https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718559.jpg?k=e87a5723a4382089665ad000f2045d1623c7c3ddc496417218b5ac42264d1fd7&o=") center/cover no-repeat,
         #D8CEBC;
     }
 
@@ -259,9 +263,22 @@
     }
 
     .facility-icon {
-      font-size: 30px;
-      margin-bottom: 15px;
+      width: 38px;
+      height: 38px;
       display: block;
+      margin: 0 auto 17px;
+      color: var(--olive);
+    }
+
+    .facility-icon svg,
+    .lifestyle-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .facility-card h3 {
@@ -281,6 +298,11 @@
       min-height: 230px;
       background: #DED5C5;
       overflow: hidden;
+      cursor: zoom-in;
+      border: 0;
+      padding: 0;
+      width: 100%;
+      text-align: left;
     }
 
     .gallery-item:first-child {
@@ -318,6 +340,88 @@
       pointer-events: none;
     }
 
+    /* FULLSCREEN PHOTO VIEWER */
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15,18,15,.96);
+      align-items: center;
+      justify-content: center;
+      padding: 65px 70px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    .lightbox-close,
+    .lightbox-arrow {
+      position: absolute;
+      border: 0;
+      background: rgba(255,255,255,.12);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+      z-index: 2;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-arrow:hover {
+      background: rgba(255,255,255,.28);
+    }
+
+    .lightbox-close {
+      top: 20px;
+      right: 25px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font: 30px Arial, sans-serif;
+    }
+
+    .lightbox-arrow {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 58px;
+      border-radius: 4px;
+      font: 34px Arial, sans-serif;
+    }
+
+    .lightbox-prev {
+      left: 15px;
+    }
+
+    .lightbox-next {
+      right: 15px;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
     /* LIFESTYLE */
 
     .lifestyle {
@@ -343,8 +447,11 @@
       box-shadow: var(--shadow);
     }
 
-    .lifestyle-card span {
-      font-size: 28px;
+    .lifestyle-icon {
+      display: block;
+      width: 42px;
+      height: 42px;
+      color: var(--olive);
     }
 
     .lifestyle-card h3 {
@@ -444,7 +551,7 @@
     .location-image {
       min-height: 390px;
       background:
-        url("FOTO 9") center/cover no-repeat,
+        url("https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718417.jpg?k=7d1a89e7640feb626f06aa44638f4e8f1b6fa829291d19a1dc1ed08df1f24140&o=") center/cover no-repeat,
         #D8CEBC;
     }
 
@@ -635,6 +742,29 @@
       .footer-name {
         font-size: 12px;
       }
+
+      .lightbox {
+        padding: 60px 12px;
+      }
+
+      .lightbox-arrow {
+        width: 38px;
+        height: 48px;
+        font-size: 27px;
+      }
+
+      .lightbox-prev {
+        left: 5px;
+      }
+
+      .lightbox-next {
+        right: 5px;
+      }
+
+      .lightbox-close {
+        top: 10px;
+        right: 10px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -745,37 +875,77 @@
       <div class="facility-grid">
 
         <div class="facility-card">
-          <span class="facility-icon">🏊</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M5 25h30M8 25v5m24-5v5M10 25a10 10 0 0 1 20 0"/>
+              <path d="M20 5v5m-8-2 3 4m13-4-3 4"/>
+            </svg>
+          </span>
           <h3>Outdoor Swimming Pool</h3>
         </div>
 
         <div class="facility-card">
-          <span class="facility-icon">🚗</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M7 25h26l-2-9H9z"/>
+              <path d="M11 25v5m18-5v5M13 16l2-6h10l2 6"/>
+              <circle cx="13" cy="29" r="2"/>
+              <circle cx="27" cy="29" r="2"/>
+            </svg>
+          </span>
           <h3>Free Parking</h3>
         </div>
 
         <div class="facility-card">
-          <span class="facility-icon">📶</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M7 16a19 19 0 0 1 26 0M12 21a12 12 0 0 1 16 0M17 26a5 5 0 0 1 6 0"/>
+              <circle cx="20" cy="32" r="1.5"/>
+            </svg>
+          </span>
           <h3>Free Wi-Fi</h3>
         </div>
 
         <div class="facility-card">
-          <span class="facility-icon">🏖️</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M4 27c4-3 7 3 11 0s7 3 11 0 7 3 10 0"/>
+              <path d="M4 33c4-3 7 3 11 0s7 3 11 0 7 3 10 0"/>
+              <path d="M20 5v15m-6-6 6 6 6-6"/>
+            </svg>
+          </span>
           <h3>Beachfront</h3>
         </div>
 
         <div class="facility-card">
-          <span class="facility-icon">👨‍👩‍👧‍👦</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <circle cx="14" cy="12" r="4"/>
+              <circle cx="27" cy="13" r="3"/>
+              <path d="M5 31v-4a9 9 0 0 1 18 0v4M23 23a7 7 0 0 1 12 5v3"/>
+            </svg>
+          </span>
           <h3>Family Rooms</h3>
         </div>
 
         <div class="facility-card">
-          <span class="facility-icon">🚭</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="14"/>
+              <path d="M10 10l20 20M15 27l-3 3m13-17 3-3"/>
+              <path d="M15 15l10 10"/>
+            </svg>
+          </span>
           <h3>Non-smoking Rooms</h3>
         </div>
 
         <div class="facility-card">
-          <span class="facility-icon">🌿</span>
+          <span class="facility-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M5 32h30M9 32V18h22v14"/>
+              <path d="M13 18c0-7 14-7 14 0M20 5v6m-5-3 5 3 5-3"/>
+            </svg>
+          </span>
           <h3>Terrace</h3>
         </div>
 
@@ -801,51 +971,73 @@
 
       <div class="gallery-grid">
 
-        <div class="gallery-item" data-label="">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718559.jpg?k=e87a5723a4382089665ad000f2045d1623c7c3ddc496417218b5ac42264d1fd7&o=" alt="Photo 1" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718559.jpg?k=e87a5723a4382089665ad000f2045d1623c7c3ddc496417218b5ac42264d1fd7&o=" alt="Apartment photograph" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Living room, Dining room">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718400.jpg?k=ddf9d1bfb9388de2b4e15e5b0f5835524e83217440e582348bbe16d8400ff082&o=" alt="Photo 2" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Living room, Dining room">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718400.jpg?k=ddf9d1bfb9388de2b4e15e5b0f5835524e83217440e582348bbe16d8400ff082&o=" alt="Living room and dining room" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Bedroom 1">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718374.jpg?k=dc87a4be36544bfdd00aac577d9380512f1dc64b43df1d7a27e59775c87221c1&o=" alt="Photo 3" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Bedroom 1">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718374.jpg?k=dc87a4be36544bfdd00aac577d9380512f1dc64b43df1d7a27e59775c87221c1&o=" alt="Bedroom 1" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Bedroom 2">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718333.jpg?k=5ba7f4fdd0090498d6f1c3ad1d14dcab092c698c9a450f1cbf2b605ef90860bf&o=" alt="Photo 4" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Bedroom 2">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718333.jpg?k=5ba7f4fdd0090498d6f1c3ad1d14dcab092c698c9a450f1cbf2b605ef90860bf&o=" alt="Bedroom 2" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Bedroom 3">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718376.jpg?k=82e33a12d1e50ddfd2ae02c001274bf9127391bd567f6a62367af230a736c6d7&o=" alt="Photo 5" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Bedroom 3">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718376.jpg?k=82e33a12d1e50ddfd2ae02c001274bf9127391bd567f6a62367af230a736c6d7&o=" alt="Bedroom 3" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Terrace">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718393.jpg?k=aa7f5eff45d006b766d13761291220ded9fc27d93f56263ef149cdab15cef7b1&o=" alt="Photo 6" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Terrace">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718393.jpg?k=aa7f5eff45d006b766d13761291220ded9fc27d93f56263ef149cdab15cef7b1&o=" alt="Terrace" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Bathroom 1">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718307.jpg?k=408a2f4c5b63e4654b4fe0fa1356bc1e57820142c7d1b02e718a22233c15df15&o=" alt="Photo 7" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Bathroom 1">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718307.jpg?k=408a2f4c5b63e4654b4fe0fa1356bc1e57820142c7d1b02e718a22233c15df15&o=" alt="Bathroom 1" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Bathroom 2">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718518.jpg?k=e3a4952bdf7f936bd1965ab68d52b8f26df753c88368a84ecc15a36689ba6ef2&o=" alt="Photo 8" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Bathroom 2">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718518.jpg?k=e3a4952bdf7f936bd1965ab68d52b8f26df753c88368a84ecc15a36689ba6ef2&o=" alt="Bathroom 2" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Swimming pool">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718417.jpg?k=7d1a89e7640feb626f06aa44638f4e8f1b6fa829291d19a1dc1ed08df1f24140&o=" alt="Photo 9" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Swimming pool">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718417.jpg?k=7d1a89e7640feb626f06aa44638f4e8f1b6fa829291d19a1dc1ed08df1f24140&o=" alt="Swimming pool" loading="lazy">
+        </button>
 
-        <div class="gallery-item" data-label="Entrance">
-          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718424.jpg?k=efa001af30c3365ffb412ec03f0966c72d3831997b00605f340459c8ec752cf9&o=" alt="Photo 10" loading="lazy">
-        </div>
+        <button class="gallery-item" type="button" data-label="Entrance">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/864718424.jpg?k=efa001af30c3365ffb412ec03f0966c72d3831997b00605f340459c8ec752cf9&o=" alt="Apartment entrance" loading="lazy">
+        </button>
 
       </div>
 
     </div>
 
   </section>
+
+  <!-- FULLSCREEN PHOTO VIEWER -->
+
+  <div class="lightbox" id="lightbox" aria-label="Fullscreen photo gallery" aria-modal="true" role="dialog">
+
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close gallery">
+      &times;
+    </button>
+
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">
+      &#8249;
+    </button>
+
+    <img class="lightbox-image" id="lightboxImage" src="" alt="Fullscreen apartment photograph">
+
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">
+      &#8250;
+    </button>
+
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+
+  </div>
 
   <!-- LIFESTYLE -->
 
@@ -865,7 +1057,12 @@
 
         <div class="lifestyle-card">
 
-          <span>☀️</span>
+          <span class="lifestyle-icon">
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="7"/>
+              <path d="M20 3v6m0 22v6M3 20h6m22 0h6M8 8l4 4m16 16 4 4M32 8l-4 4M12 28l-4 4"/>
+            </svg>
+          </span>
 
           <h3>Sunny Estepona</h3>
 
@@ -877,7 +1074,12 @@
 
         <div class="lifestyle-card">
 
-          <span>🌿</span>
+          <span class="lifestyle-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M8 29h24M11 29V19h18v10M14 19v-5h12v5"/>
+              <path d="M20 5v5m-5-3 5 3 5-3"/>
+            </svg>
+          </span>
 
           <h3>Comfort & Relaxation</h3>
 
@@ -889,7 +1091,13 @@
 
         <div class="lifestyle-card">
 
-          <span>🌊</span>
+          <span class="lifestyle-icon">
+            <svg viewBox="0 0 40 40">
+              <path d="M4 13c4-3 7 3 11 0s7 3 11 0 7 3 10 0"/>
+              <path d="M4 21c4-3 7 3 11 0s7 3 11 0 7 3 10 0"/>
+              <path d="M4 29c4-3 7 3 11 0s7 3 11 0 7 3 10 0"/>
+            </svg>
+          </span>
 
           <h3>By the Mediterranean</h3>
 
@@ -931,12 +1139,8 @@
 
       <div class="explore-content" id="exploreContent" hidden>
 
-        <!-- IDEAL FOR YOUR STAY -->
-
         <div class="explore-category">
-
           <h3>Ideal for Your Stay</h3>
-
           <ul class="explore-list">
             <li>Parking</li>
             <li>Free parking</li>
@@ -949,40 +1153,25 @@
             <li>Air conditioning</li>
             <li>Non-smoking rooms</li>
           </ul>
-
         </div>
 
-        <!-- PARKING -->
-
         <div class="explore-category">
-
           <h3>Parking</h3>
-
           <ul class="explore-list">
             <li>Free private parking is available on site.</li>
             <li>Reservation is not needed.</li>
           </ul>
-
         </div>
 
-        <!-- INTERNET -->
-
         <div class="explore-category">
-
           <h3>Internet</h3>
-
           <ul class="explore-list">
             <li>Wi-Fi is available throughout the property and is free of charge.</li>
           </ul>
-
         </div>
 
-        <!-- KITCHEN -->
-
         <div class="explore-category">
-
           <h3>Kitchen & Appliances</h3>
-
           <ul class="explore-list">
             <li>Dining table</li>
             <li>Coffee machine</li>
@@ -998,27 +1187,17 @@
             <li>Microwave</li>
             <li>Refrigerator</li>
           </ul>
-
         </div>
 
-        <!-- BEDROOM -->
-
         <div class="explore-category">
-
           <h3>Bedroom</h3>
-
           <ul class="explore-list">
             <li>Wardrobe or closet</li>
           </ul>
-
         </div>
 
-        <!-- BATHROOM -->
-
         <div class="explore-category">
-
           <h3>Bathroom</h3>
-
           <ul class="explore-list">
             <li>Toilet paper</li>
             <li>Towels</li>
@@ -1031,43 +1210,28 @@
             <li>Bathtub</li>
             <li>Shower</li>
           </ul>
-
         </div>
 
-        <!-- LIVING AREAS -->
-
         <div class="explore-category">
-
           <h3>Living Areas</h3>
-
           <ul class="explore-list">
             <li>Dining area</li>
             <li>Sofa</li>
             <li>Seating area</li>
             <li>Desk</li>
           </ul>
-
         </div>
 
-        <!-- MEDIA -->
-
         <div class="explore-category">
-
           <h3>Media & Technology</h3>
-
           <ul class="explore-list">
             <li>Flat-screen TV</li>
             <li>TV</li>
           </ul>
-
         </div>
 
-        <!-- ROOM AMENITIES -->
-
         <div class="explore-category">
-
           <h3>Room Amenities</h3>
-
           <ul class="explore-list">
             <li>Socket near the bed</li>
             <li>Drying rack for clothing</li>
@@ -1077,15 +1241,10 @@
             <li>Ironing facilities</li>
             <li>Iron</li>
           </ul>
-
         </div>
 
-        <!-- OUTDOOR -->
-
         <div class="explore-category">
-
           <h3>Outdoor & Garden</h3>
-
           <ul class="explore-list">
             <li>Beachfront</li>
             <li>Outdoor dining area</li>
@@ -1095,15 +1254,10 @@
             <li>Balcony</li>
             <li>Terrace</li>
           </ul>
-
         </div>
 
-        <!-- SWIMMING POOL -->
-
         <div class="explore-category">
-
           <h3>Swimming Pool</h3>
-
           <ul class="explore-list">
             <li>Outdoor swimming pool</li>
             <li>Free of charge</li>
@@ -1112,51 +1266,31 @@
             <li>Pool with a view</li>
             <li>Sun loungers</li>
           </ul>
-
         </div>
 
-        <!-- WELLNESS -->
-
         <div class="explore-category">
-
           <h3>Wellness</h3>
-
           <ul class="explore-list">
             <li>Sun loungers</li>
           </ul>
-
         </div>
 
-        <!-- FOOD -->
-
         <div class="explore-category">
-
           <h3>Food & Drink</h3>
-
           <ul class="explore-list">
             <li>Tea and coffee making facilities</li>
           </ul>
-
         </div>
 
-        <!-- ACTIVITIES -->
-
         <div class="explore-category">
-
           <h3>Activities</h3>
-
           <ul class="explore-list">
             <li>Beach</li>
           </ul>
-
         </div>
 
-        <!-- VIEWS -->
-
         <div class="explore-category">
-
           <h3>Views</h3>
-
           <ul class="explore-list">
             <li>Landmark view</li>
             <li>Pool view</li>
@@ -1164,15 +1298,10 @@
             <li>Sea view</li>
             <li>View</li>
           </ul>
-
         </div>
 
-        <!-- ADDITIONAL FACILITIES -->
-
         <div class="explore-category">
-
           <h3>Additional Facilities</h3>
-
           <ul class="explore-list">
             <li>Air conditioning</li>
             <li>Non-smoking throughout</li>
@@ -1180,33 +1309,22 @@
             <li>Family rooms</li>
             <li>Non-smoking rooms</li>
           </ul>
-
         </div>
 
-        <!-- SAFETY -->
-
         <div class="explore-category">
-
           <h3>Safety & Security</h3>
-
           <ul class="explore-list">
             <li>Safety deposit box</li>
           </ul>
-
         </div>
 
-        <!-- LANGUAGES -->
-
         <div class="explore-category">
-
           <h3>Languages Spoken</h3>
-
           <ul class="explore-list">
             <li>English</li>
             <li>Spanish</li>
             <li>Slovak</li>
           </ul>
-
         </div>
 
       </div>
@@ -1288,6 +1406,8 @@
   <!-- JAVASCRIPT -->
 
   <script>
+    // EXPLORE MORE TOGGLE
+
     const exploreToggle = document.getElementById("exploreToggle");
     const exploreContent = document.getElementById("exploreContent");
 
@@ -1315,6 +1435,105 @@
       }
 
     });
+
+
+    // FULLSCREEN PHOTO GALLERY
+
+    const galleryItems = Array.from(
+      document.querySelectorAll(".gallery-item")
+    );
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+
+    let currentPhoto = 0;
+
+    function showPhoto(index) {
+
+      currentPhoto = (index + galleryItems.length) % galleryItems.length;
+
+      const selectedImage = galleryItems[currentPhoto].querySelector("img");
+
+      lightboxImage.src = selectedImage.src;
+      lightboxImage.alt = selectedImage.alt;
+
+      lightboxCounter.textContent =
+        (currentPhoto + 1) + " / " + galleryItems.length;
+
+    }
+
+    function openLightbox(index) {
+
+      showPhoto(index);
+
+      lightbox.classList.add("active");
+      document.body.classList.add("lightbox-open");
+
+      lightboxClose.focus();
+
+    }
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("active");
+      document.body.classList.remove("lightbox-open");
+
+    }
+
+    function nextPhoto() {
+      showPhoto(currentPhoto + 1);
+    }
+
+    function previousPhoto() {
+      showPhoto(currentPhoto - 1);
+    }
+
+    galleryItems.forEach(function (item, index) {
+
+      item.addEventListener("click", function () {
+        openLightbox(index);
+      });
+
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxNext.addEventListener("click", nextPhoto);
+    lightboxPrev.addEventListener("click", previousPhoto);
+
+    // Close when clicking the dark background
+
+    lightbox.addEventListener("click", function (event) {
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
+    });
+
+    // Keyboard controls
+
+    document.addEventListener("keydown", function (event) {
+
+      if (!lightbox.classList.contains("active")) return;
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+
+      if (event.key === "ArrowRight") {
+        nextPhoto();
+      }
+
+      if (event.key === "ArrowLeft") {
+        previousPhoto();
+      }
+
+    });
+
   </script>
 
 </body>
